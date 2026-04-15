@@ -1,0 +1,62 @@
+# Certificates and keys
+*.crt
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.csr
+*.srl
+certs/
+
+# Home Assistant sensitive storage
+homeassistant/config/.storage/
+
+# Home Assistant secrets
+homeassistant/config/secrets.yaml
+
+# Home Assistant managed YAML (edited via UI, not worth versioning)
+homeassistant/config/automations.yaml
+homeassistant/config/scripts.yaml
+homeassistant/config/scenes.yaml
+homeassistant/config/.shopping_list.json
+
+# Blueprints (downloaded/managed via HA)
+homeassistant/config/blueprints/
+
+# Custom components (installed via HACS)
+homeassistant/config/custom_components/
+
+# HA generated files
+homeassistant/config/.HA_VERSION
+homeassistant/config/tts/
+homeassistant/config/www/
+homeassistant/config/.cloud/
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Zigbee2MQTT - ignore everything except configuration.yaml
+zigbee2mqtt/data/database.db
+zigbee2mqtt/data/database.db.backup
+zigbee2mqtt/data/state.json
+zigbee2mqtt/data/coordinator_backup.json
+zigbee2mqtt/data/configuration_backup_*.yaml
+zigbee2mqtt/data/migration-*.log
+
+# Lock files
+homeassistant/config/.ha_run.lock
+
+# Logs
+*.log
+*.log.*
+zigbee2mqtt/data/log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# MQTT auth
+mosquitto/passwd

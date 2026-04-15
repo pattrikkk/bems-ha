@@ -1,0 +1,79 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto
+    container_name: mosquitto
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./mosquitto/certs:/mosquitto/config/certs
+      - ./mosquitto/passwd:/mosquitto/config/passwd
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+
+  ebusd:
+    image: john30/ebusd:latest
+    container_name: ebusd
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./ebusd/mqtt-hassio.cfg:/etc/ebusd/mqtt-hassio.cfg
+      - ./mosquitto/certs/ca.crt:/etc/ebusd/certs/ca.crt
+    environment:
+      EBUSD_SCANCONFIG: ""
+      EBUSD_DEVICE: "ens:192.168.0.104:9999"
+      EBUSD_MQTTPORT: 8883
+      EBUSD_MQTTHOST: "mosquitto"
+      EBUSD_MQTTTOPIC: "building"
+      EBUSD_MQTTGLOBAL: "building/global/"
+      EBUSD_MQTTCLIENTID: "ebusd"
+      EBUSD_MQTTINT: "/etc/ebusd/mqtt-hassio.cfg"
+      EBUSD_MQTTJSON: ""
+      EBUSD_ACCESSLEVEL: "*"
+      EBUSD_MQTTUSER: "admin"
+      EBUSD_MQTTPASS: ""
+      EBUSD_MQTTCA: "/etc/ebusd/certs/ca.crt"
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./homeassistant/config:/config
+
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+      - /run/udev:/run/udev:ro
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+
+volumes:
+  influxdb_data:
+  grafana_data:

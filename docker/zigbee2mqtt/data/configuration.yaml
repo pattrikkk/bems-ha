@@ -1,0 +1,15 @@
+homeassistant:
+  enabled: true
+  discovery_topic: building
+mqtt:
+  server: mqtts://mosquitto:8883
+  user: admin
+  password: 
+  ca: /app/data/certs/ca.crt
+serial:
+  port: /dev/ttyUSB0
+  adapter: zstack
+frontend:
+  enabled: true
+  port: 8080
+version: 5
